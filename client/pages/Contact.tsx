@@ -52,7 +52,7 @@ export default function Contact() {
                 </div>
                 <h3 className="text-lg font-bold text-airline-900 mb-2">Email</h3>
                 <a
-                  href="mailto:info@airreserve.com"
+                  href="mailto:atharvsadewad@gmail.com"
                   className="text-airline-600 hover:text-airline-700 transition-colors"
                 >
                   info@airreserve.com
@@ -69,7 +69,7 @@ export default function Contact() {
                   href="tel:+919876543210"
                   className="text-airline-600 hover:text-airline-700 transition-colors"
                 >
-                  +91 98765 43210
+                  +91 70286 51554
                 </a>
               </div>
 
