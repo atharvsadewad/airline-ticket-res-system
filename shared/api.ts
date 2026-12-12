@@ -4,9 +4,8 @@ export interface DemoResponse {
 
 export interface BookingRequest {
   flightNumber: string;
-  from: string;
-  to: string;
   passengerName: string;
+  email: string;
 }
 
 export interface BookingResponse {

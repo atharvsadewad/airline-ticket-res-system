@@ -11,8 +11,7 @@ export interface Flight {
   availableSeats: number;
 }
 
-// Mock flight data - In production, this would come from a database
-// Flights are stored in a structure that simulates BST ordering by departure time
+// Demo flight data. Reservations and seat counts are held in memory.
 const flights: Flight[] = [
   {
     id: "FL001",
@@ -116,25 +115,32 @@ const flights: Flight[] = [
   },
 ];
 
-export const handleGetFlights: RequestHandler = (req, res) => {
-  try {
-    // Flights are already sorted by departure time (simulating BST traversal)
-    const sortedFlights = flights.sort((a, b) => {
-      const timeA = parseInt(a.departure.replace(":", ""));
-      const timeB = parseInt(b.departure.replace(":", ""));
-      return timeA - timeB;
-    });
+export function getFlight(flightNumber: string): Flight | undefined {
+  return flights.find(
+    (flight) =>
+      flight.number.toLowerCase() === flightNumber.trim().toLowerCase(),
+  );
+}
 
-    res.json({
-      success: true,
-      message: "Flights retrieved using BST-optimized search",
-      flights: sortedFlights,
-      total: sortedFlights.length,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Error fetching flights",
-    });
+export function reserveSeat(flightNumber: string): Flight | undefined {
+  const flight = getFlight(flightNumber);
+  if (!flight || flight.availableSeats < 1) {
+    return undefined;
   }
+
+  flight.availableSeats -= 1;
+  return flight;
+}
+
+export const handleGetFlights: RequestHandler = (req, res) => {
+  const sortedFlights = [...flights].sort((a, b) =>
+    a.departure.localeCompare(b.departure),
+  );
+
+  res.json({
+    success: true,
+    message: "Flights retrieved successfully",
+    flights: sortedFlights,
+    total: sortedFlights.length,
+  });
 };
