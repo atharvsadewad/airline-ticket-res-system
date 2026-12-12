@@ -39,7 +39,7 @@ export default function Team() {
                 Our Team
               </h1>
               <p className="text-lg text-airline-700 max-w-2xl mx-auto">
-                Dedicated BTech students from MIT ADT University working on advanced data structures
+                Dedicated B.Tech students from MIT ADT University working on advanced data structures
                 and algorithms for airline ticket management.
               </p>
             </div>
@@ -64,7 +64,7 @@ export default function Team() {
                   </p>
                   <div className="flex items-center justify-center gap-3">
                     <a
-                      href={`mailto:${member.email}`}
+                      href={`mailto:${atharvsadewad@gmail.com.email}`}
                       className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-airline-100 text-airline-600 hover:bg-airline-200 hover:text-airline-700 transition-all"
                     >
                       <Mail className="w-5 h-5" />
@@ -92,9 +92,9 @@ export default function Team() {
                     MIT ADT University
                   </h3>
                   <p className="text-airline-700 mb-4">
-                    Marathwada Institute of Technology
+                    MIT Art, Design & 
                     <br />
-                    Aurangabad, and Dr. Vishwanath Karad
+                    Technology University
                   </p>
                   <div className="space-y-2 text-airline-700 text-sm">
                     <p>
