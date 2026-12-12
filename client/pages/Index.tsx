@@ -237,8 +237,8 @@ export default function Index() {
                   <div className="flex items-center justify-center w-20 h-20 rounded-full bg-airline-200 mx-auto mb-4">
                     <Users className="w-10 h-10 text-airline-600" />
                   </div>
-                  <h3 className="text-lg font-bold text-airline-900 mb-1">Atharv {i}</h3>
-                  <p className="text-airline-600 text-sm mb-3">Roll No: 46{i}</p>
+                  <h3 className="text-lg font-bold text-airline-900 mb-1">Member {i}</h3>
+                  <p className="text-airline-600 text-sm mb-3">Count: 00{i}</p>
                   <p className="text-airline-700 text-sm">
                     B.Tech Computer Science & Engineering
                   </p>
