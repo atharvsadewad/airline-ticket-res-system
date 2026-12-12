@@ -3,45 +3,42 @@ import { SearchRequest, SearchResponse } from "@shared/api";
 import { getBooking } from "./booking";
 
 export const handleSearch: RequestHandler = (req, res) => {
-  try {
-    const { ticketId, bookingReference, email } = req.body as SearchRequest;
+  const body = req.body as Partial<SearchRequest> | undefined;
+  const ticketId =
+    typeof body?.ticketId === "string" ? body.ticketId.trim() : "";
+  const bookingReference =
+    typeof body?.bookingReference === "string"
+      ? body.bookingReference.trim()
+      : "";
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
 
-    // Validation
-    if (!ticketId || !bookingReference || !email) {
-      return res.status(400).json({
-        success: false,
-        message: "All fields are required",
-      } as SearchResponse);
-    }
-
-    // Search for booking
-    const booking = getBooking(ticketId, bookingReference);
-
-    if (!booking) {
-      return res.status(404).json({
-        success: false,
-        message: "Ticket not found. Please check your booking details.",
-      } as SearchResponse);
-    }
-
-    // Return booking details
-    res.json({
-      success: true,
-      message: `Booking found for ${booking.passengerName}`,
-      ticket: {
-        ticketId: booking.ticketId,
-        bookingReference: booking.bookingReference,
-        flightNumber: booking.flightNumber,
-        from: booking.from,
-        to: booking.to,
-        passengerName: booking.passengerName,
-        status: booking.status,
-      },
-    } as SearchResponse);
-  } catch (error) {
-    res.status(500).json({
+  if (!ticketId || !bookingReference || !email) {
+    return res.status(400).json({
       success: false,
-      message: "Error searching for ticket",
+      message: "All fields are required",
     } as SearchResponse);
   }
+
+  const booking = getBooking(ticketId, bookingReference, email);
+
+  if (!booking) {
+    return res.status(404).json({
+      success: false,
+      message: "Ticket not found. Please check your booking details.",
+    } as SearchResponse);
+  }
+
+  res.json({
+    success: true,
+    message: `Booking found for ${booking.passengerName}`,
+    ticket: {
+      ticketId: booking.ticketId,
+      bookingReference: booking.bookingReference,
+      flightNumber: booking.flightNumber,
+      from: booking.from,
+      to: booking.to,
+      passengerName: booking.passengerName,
+      status: booking.status,
+    },
+  } as SearchResponse);
 };

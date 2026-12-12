@@ -203,7 +203,7 @@ export default function Index() {
                 <div className="text-center">
                   <Plane className="w-16 h-16 text-airline-400 mx-auto mb-4 opacity-50" />
                   <p className="text-airline-700 font-semibold mb-4">
-                    Interactive Demo Coming Soon
+                    Book and search tickets in the live demo
                   </p>
                   <p className="text-airline-600 text-sm max-w-md">
                     Experience the Airline Ticket Reservation System with live demonstrations of booking, searching, and flight management features.

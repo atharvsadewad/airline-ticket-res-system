@@ -1,8 +1,8 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Plane, Code2, CheckCircle, AlertCircle, Clock, MapPin, Users } from "lucide-react";
+import { Plane, Code2, CheckCircle, AlertCircle, Clock, Users } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import { BookingRequest, SearchRequest, BookingResponse, SearchResponse } from "@shared/api";
+import { BookingResponse, SearchResponse } from "@shared/api";
 import { toast } from "sonner";
 
 interface Flight {
@@ -22,6 +22,7 @@ export default function Demo() {
     from: "",
     to: "",
     passengerName: "",
+    email: "",
   });
 
   const [searchForm, setSearchForm] = useState({
@@ -51,6 +52,7 @@ export default function Demo() {
         from: selectedFlight.from,
         to: selectedFlight.to,
         passengerName: "",
+        email: "",
       });
 
       // Scroll to booking form
@@ -129,12 +131,19 @@ export default function Demo() {
 
       if (data.success) {
         toast.success(`${data.message}\nTicket ID: ${data.ticketId}\nRef: ${data.bookingReference}`);
+        setSearchForm({
+          ticketId: data.ticketId ?? "",
+          bookingReference: data.bookingReference ?? "",
+          email: bookingForm.email,
+        });
         setBookingForm({
           flightNumber: "",
           from: "",
           to: "",
           passengerName: "",
+          email: "",
         });
+        await fetchFlights();
       } else {
         toast.error(data.message);
       }
@@ -200,7 +209,10 @@ export default function Demo() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Booking Demo */}
-              <div className="bg-white rounded-2xl p-8 border border-airline-100 shadow-lg">
+              <div
+                ref={bookingFormRef}
+                className="bg-white rounded-2xl p-8 border border-airline-100 shadow-lg"
+              >
                 <div className="flex items-center gap-3 mb-6">
                   <Plane className="w-6 h-6 text-airline-600" />
                   <h2 className="text-2xl font-bold text-airline-900">Book a Ticket</h2>
@@ -263,6 +275,20 @@ export default function Demo() {
                       value={bookingForm.passengerName}
                       onChange={handleBookingChange}
                       placeholder="Enter your name"
+                      required
+                      className="w-full px-4 py-2 border border-airline-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-airline-500 focus:border-transparent"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-airline-900 mb-2">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={bookingForm.email}
+                      onChange={handleBookingChange}
+                      placeholder="your@email.com"
                       required
                       className="w-full px-4 py-2 border border-airline-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-airline-500 focus:border-transparent"
                     />
@@ -469,7 +495,12 @@ export default function Demo() {
                               {flight.availableSeats} seats
                             </p>
                           </div>
-                          <button className="ml-auto px-4 py-2 bg-airline-500 hover:bg-airline-600 text-white font-semibold rounded-lg transition-colors">
+                          <button
+                            type="button"
+                            onClick={() => handleBookNow(flight)}
+                            disabled={flight.availableSeats === 0 || flightsLoading}
+                            className="ml-auto px-4 py-2 bg-airline-500 hover:bg-airline-600 disabled:bg-airline-300 text-white font-semibold rounded-lg transition-colors"
+                          >
                             Book Now
                           </button>
                         </div>

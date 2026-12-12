@@ -41,7 +41,7 @@ export default function Header() {
               Team
             </Link>
             <Link
-              to="/contact"
+              to="/demo"
               className="px-4 py-2 text-sm font-medium text-airline-900 hover:text-airline-600 hover:bg-airline-50 rounded-lg transition-all"
             >
               Contact
