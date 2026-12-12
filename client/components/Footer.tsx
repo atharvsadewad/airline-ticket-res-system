@@ -69,9 +69,9 @@ export default function Footer() {
 
         <div className="border-t border-airline-700 pt-8">
           <div className="text-center text-airline-100 text-sm">
-            <p>Made with ❤️ for DSA Jury 2025</p>
+            <p>Made by Atharv for DSA Jury 2025</p>
             <p className="mt-2">
-              © 2025 Airline Ticket Reservation System. All rights reserved.
+              © 2026 Airline Ticket Reservation System. All rights reserved.
             </p>
           </div>
         </div>
