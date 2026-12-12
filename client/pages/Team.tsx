@@ -5,25 +5,25 @@ import { Users, Mail, Github, LinkedinIcon } from "lucide-react";
 export default function Team() {
   const teamMembers = [
     {
-      name: "Team Member 1",
-      rollNo: "001",
-      role: "System Design Lead",
-      email: "member1@example.com",
-      specialization: "Data Structures & Algorithms",
+      name: "Atharv Sadewad",
+      rollNo: "46",
+      role: "Project lead",
+      email: "atharvsadewad@gmail.com",
+      specialization: "Cybersecurity & Forensics ",
     },
     {
-      name: "Team Member 2",
-      rollNo: "002",
-      role: "Implementation Lead",
-      email: "member2@example.com",
-      specialization: "Backend Development",
-    },
-    {
-      name: "Team Member 3",
-      rollNo: "003",
+      name: "Sahil Ghodke",
+      rollNo: "48",
       role: "Frontend Lead",
+      email: "sahilghodke19@gmail.com",
+      specialization: "AIA",
+    },
+    {
+      name: "Saee Mane",
+      rollNo: "47",
+      role: "Backend Lead",
       email: "member3@example.com",
-      specialization: "UI/UX Development",
+      specialization: "BDCE",
     },
   ];
 
